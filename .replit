@@ -37,3 +37,8 @@ externalPort = 80
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 30000
+
+[deployment]
+deploymentTarget = "static"
+build = ["python3", "src/build.py"]
+publicDir = "dist"

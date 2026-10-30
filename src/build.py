@@ -24,5 +24,9 @@ page = (template.replace("{{logo}}", assets["logo"])
                 .replace("{{IMGS}}", json.dumps(images)))
 # Template opens with <title>, metas and <style>; the rest is body content.
 split = page.index('<div class="announce">')
-(ROOT / "index.html").write_text(HEAD + page[:split] + "</head>\n<body>\n" + page[split:] + "\n</body>\n</html>\n")
+output = HEAD + page[:split] + "</head>\n<body>\n" + page[split:] + "\n</body>\n</html>\n"
+(ROOT / "index.html").write_text(output)
+DIST = ROOT / "dist"
+DIST.mkdir(exist_ok=True)
+(DIST / "index.html").write_text(output)
 print("Wrote index.html")
