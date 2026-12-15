@@ -2,15 +2,17 @@
 
 ## Running on Replit
 
-Use the **Start application** workflow (the Run button). It serves the existing
-static website on `0.0.0.0:5000` with Python's built-in HTTP server:
+The Run button starts the new website (Next.js, in `site/`) on port 5000:
 
 ```sh
-python3 -m http.server 5000 --bind 0.0.0.0
+cd site && npm install && npm run dev -- -p 5000 -H 0.0.0.0
 ```
 
-Open the Preview to view the site. No third-party packages, secrets, database,
-or external services are needed to run this preview.
+Publish builds and runs the same site (`npm ci && npm run build`, then `next start`).
+Shop pages work without any keys. Checkout, sign-up, emails and the admin area need
+the values in `site/.env.example`, added under Replit Secrets. See `site/README.md`.
+
+The old black and white preview (`index.html`) is still in the repository for reference.
 
 ## Editing and rebuilding
 

@@ -1,4 +1,4 @@
-modules = ["web", "python-3.12"]
+modules = ["web", "python-3.12", "nodejs-20"]
 
 [nix]
 channel = "stable-25_05"
@@ -24,7 +24,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python3 -m http.server 5000 --bind 0.0.0.0"
+args = "cd site && npm install && npm run dev -- -p 5000 -H 0.0.0.0"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -39,6 +39,6 @@ path = "scripts/post-merge.sh"
 timeoutMs = 30000
 
 [deployment]
-deploymentTarget = "static"
-build = ["python3", "src/build.py"]
-publicDir = "dist"
+deploymentTarget = "autoscale"
+build = ["sh", "-c", "cd site && npm ci && npm run build"]
+run = ["sh", "-c", "cd site && npx next start -p 5000 -H 0.0.0.0"]

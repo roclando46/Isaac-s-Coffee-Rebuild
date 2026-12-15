@@ -14,6 +14,8 @@ const SHOPIFY_PRODUCTS: Record<string, string> = {
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Replit shows the dev server inside its own page, from a *.replit.dev address.
+  allowedDevOrigins: ["*.replit.dev", "*.repl.co"],
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
@@ -37,6 +39,8 @@ const config: NextConfig = {
     ];
   },
   async headers() {
+    // Only in production: in development Replit's preview pane frames the site from another origin.
+    if (process.env.NODE_ENV !== "production") return [];
     return [{
       source: "/:path*",
       headers: [
