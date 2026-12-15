@@ -57,7 +57,7 @@ nav.main a[aria-current="page"],nav.main a:hover{border-color:var(--brand)}
   .head-left{order:-1}
 }
 main{display:block;min-height:60vh}
-section.block{padding-block:clamp(2.5rem,6vw,4.5rem)}
+section.block,.band .block{padding-block:clamp(2.5rem,6vw,4.5rem)}
 /* home */
 .hero2{position:relative;margin-top:1.5rem;background:var(--surface);overflow:hidden;border-radius:4px}
 .hero2 img{width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;display:block}
