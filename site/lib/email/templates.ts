@@ -11,17 +11,17 @@ type Block = { p?: string; button?: [string, string]; code?: string; list?: stri
 function layout(heading: string, blocks: Block[], footerLinks: [string, string][] = []) {
   const body = blocks.map((b) => {
     if (b.p) return `<p style="margin:0 0 16px;font-size:16px;line-height:1.6">${esc(b.p)}</p>`;
-    if (b.code) return `<p style="margin:0 0 16px;font-size:22px;letter-spacing:2px;font-weight:700;padding:14px 18px;border:2px solid #000000;display:inline-block">${esc(b.code)}</p>`;
-    if (b.button) return `<p style="margin:8px 0 20px"><a href="${b.button[1]}" style="background:#000000;color:#FFFFFF;padding:14px 22px;text-decoration:none;font-weight:600;border-radius:4px;display:inline-block">${esc(b.button[0])}</a></p>`;
+    if (b.code) return `<p style="margin:0 0 16px;font-size:22px;letter-spacing:2px;font-weight:700;padding:14px 18px;border:2px dashed #91493E;color:#432019;background:#FBF3F1;display:inline-block">${esc(b.code)}</p>`;
+    if (b.button) return `<p style="margin:8px 0 20px"><a href="${b.button[1]}" style="background:#91493E;color:#FFFFFF;padding:14px 22px;text-decoration:none;font-weight:600;border-radius:4px;display:inline-block">${esc(b.button[0])}</a></p>`;
     if (b.list) return `<ul style="margin:0 0 16px;padding-left:20px;font-size:15px;line-height:1.6">${b.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`;
     return "";
   }).join("");
-  const links = footerLinks.map(([t, u]) => `<a href="${u}" style="color:#555555">${esc(t)}</a>`).join(" · ");
-  const html = `<!doctype html><html><body style="margin:0;background:#FFFFFF;font-family:Helvetica,Arial,sans-serif;color:#000000">
-<div style="background:#000000;color:#FFFFFF;padding:22px 24px;text-align:center;font-family:Georgia,serif;font-size:22px;letter-spacing:2px">ISAAC'S COFFEE</div>
-<div style="max-width:560px;margin:0 auto;padding:28px 24px">
-<h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 18px">${esc(heading)}</h1>${body}
-<p style="margin:28px 0 0;font-size:13px;color:#555555;line-height:1.6">Isaac's Coffee, ${esc(SHOP.address.line1)}, ${esc(SHOP.address.town)} ${esc(SHOP.address.postcode)}${links ? `<br>${links}` : ""}</p>
+  const links = footerLinks.map(([t, u]) => `<a href="${u}" style="color:#6E5B56">${esc(t)}</a>`).join(" · ");
+  const html = `<!doctype html><html><body style="margin:0;background:#FAF6F3;font-family:Helvetica,Arial,sans-serif;color:#2B1A17">
+<div style="background:#432019;color:#FFFFFF;padding:22px 24px;text-align:center;font-family:Georgia,serif;font-size:22px;letter-spacing:2px">ISAAC'S COFFEE</div>
+<div style="max-width:560px;margin:0 auto;padding:28px 24px;background:#FFFFFF;border:1px solid #E6DAD5;border-top:0">
+<h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 18px;color:#432019">${esc(heading)}</h1>${body}
+<p style="margin:28px 0 0;font-size:13px;color:#6E5B56;line-height:1.6">Isaac's Coffee, ${esc(SHOP.address.line1)}, ${esc(SHOP.address.town)} ${esc(SHOP.address.postcode)}${links ? `<br>${links}` : ""}</p>
 </div></body></html>`;
   const textBlocks = blocks.flatMap((b) =>
     b.p ? [b.p] : b.code ? [b.code] : b.button ? [`${b.button[0]}: ${b.button[1]}`] : (b.list ?? []).map((l) => `- ${l}`),

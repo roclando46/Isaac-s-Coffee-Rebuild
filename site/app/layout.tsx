@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Isaac's Coffee", locale: "en_GB", type: "website", images: ["/images/cafe-bar.webp"] },
 };
 
-export const viewport: Viewport = { themeColor: "#000000", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#91493E", viewportFit: "cover" };
 
 const DAY = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const localBusiness = {

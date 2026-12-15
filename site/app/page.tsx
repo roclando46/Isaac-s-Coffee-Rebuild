@@ -17,9 +17,9 @@ export default function Home() {
             ? <video className="hero-video" src={HERO_VIDEO} poster="/images/cafe-bar.webp" autoPlay muted loop playsInline />
             : <Image src="/images/cafe-bar.webp" alt="Baristas making coffee behind the bar at Isaac's Coffee, St Margarets" width={900} height={600} priority sizes="(max-width:1180px) 100vw, 1180px" />}
           <div className="over">
-            <p className="eyebrow" style={{ color: "var(--fg)" }}>St Margarets, TW1 · Family-run</p>
+            <p className="eyebrow">St Margarets, TW1 · Family-run</p>
             <h1>Speciality coffee and matcha from St Margarets</h1>
-            <div className="ctas"><Link className="btn" href="/shop">Shop coffee</Link><Link className="btn ghost" href="/subscribe">Subscribe and save 10%</Link></div>
+            <div className="ctas"><Link className="btn" href="/shop">Shop coffee</Link><Link className="btn teal" href="/subscribe">Subscribe and save 10%</Link></div>
           </div>
         </section>
         <div className="hero-facts">

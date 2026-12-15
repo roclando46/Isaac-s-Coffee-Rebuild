@@ -20,7 +20,7 @@ export default function Contact() {
         </dl>
         <div style={{ display: "grid", gap: "1.5rem", minWidth: 0 }}>
           <iframe src={SHOP.mapsEmbed} title="Map to Isaac's Coffee" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-            style={{ border: 0, width: "100%", aspectRatio: "16/10", filter: "grayscale(1) invert(.9)" }} />
+            style={{ border: 0, width: "100%", aspectRatio: "16/10" }} />
           <ContactForm />
         </div>
       </div>

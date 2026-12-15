@@ -2,7 +2,7 @@
 
 The new isaacscoffee.co.uk, built to replace the Shopify store. It sells coffee bags (one-off and subscription), gift cards, gift subscriptions and order-ahead café drinks, and gives the café an admin area for packing orders.
 
-The look follows the live Shopify theme: black and white, Ovo headings, Instrument Sans text. The design reference is `index.html` on the `main` branch.
+Colours follow the owner's Cedar Chest palette (December 2026): brick brown #91493E for buttons and the announcement bar, deep cedar #432019 for the footer and feature bands, teal #2F6F7A for links and secondary buttons, ochre for highlights, on a warm cream background #FAF6F3. Every token is at the top of `app/globals.css`. Headings use Ovo and body text Instrument Sans. The page layout follows the preview (`index.html` on the `main` branch).
 
 ## What runs where
 
